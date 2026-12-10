@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesona Kabupaten Kaimana - Kota Senja (City of Twilight)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display untuk sentuhan elegan -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Konfigurasi Warna & Tipografi Khusus Nuansa Senja Kaimana -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        kaimana: {
+                            ocean: '#0A2342',      /* Biru Laut Dalam */
+                            deep: '#061529',       /* Biru Malam Pesisir */
+                            sunset: '#F26419',     /* Oranye Senja Hangat */
+                            amber: '#F6AE2D',      /* Emas Cakrawala */
+                            coral: '#FF8C42',      /* Koral Lembut */
+                            sand: '#FDFBF7',       /* Putih Pasir Bersih */
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS Murni untuk Efek Visual Senja, Animasi, & Transisi -->
+    <style>
+        /* Palet Gradien Senja Khas Kaimana */
+        .bg-twilight-hero {
+            background: linear-gradient(135deg, rgba(6, 21, 41, 0.92) 0%, rgba(10, 35, 66, 0.82) 45%, rgba(180, 62, 24, 0.78) 85%, rgba(246, 174, 45, 0.85) 100%);
+        }
+
+        .bg-sunset-gradient {
+            background: linear-gradient(90deg, #F26419 0%, #F6AE2D 100%);
+        }
+
+        .text-sunset-gradient {
+            background: linear-gradient(90deg, #F6AE2D 0%, #FF8C42 50%, #F26419 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Pola Gelombang & Siluet Karst Halus */
+        .hero-pattern {
+            background-image: radial-gradient(rgba(246, 174, 45, 0.12) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+
+        /* Efek Hover Kartu Destinasi */
+        .destination-card {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, opacity 0.3s ease;
+        }
+
+        .destination-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 35px -10px rgba(10, 35, 66, 0.16);
+        }
+
+        .destination-card img {
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .destination-card:hover img {
+            transform: scale(1.07);
+        }
+
+        /* Styling Tab Filter Aktif */
+        .filter-btn {
+            transition: all 0.25s ease;
+        }
+        .filter-btn.active {
+            background: linear-gradient(90deg, #F26419 0%, #F6AE2D 100%);
+            color: #ffffff;
+            border-color: transparent;
+            box-shadow: 0 8px 20px -4px rgba(242, 100, 25, 0.45);
+        }
+
+        /* Animasi Modal */
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.95) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-animate {
+            animation: modalFadeIn 0.28s ease-out forwards;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FDFBF7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0A2342;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #F26419;
+        }
+    </style>
+</head>
+<body class="bg-kaimana-sand text-slate-800 font-sans antialiased selection:bg-kaimana-sunset selection:text-white">
+
+    <!-- ==================== HEADER & NAVIGASI ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-kaimana-deep/90 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo Brand Kaimana -->
+                <a href="#beranda" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-sunset-gradient flex items-center justify-center text-white shadow-lg shadow-orange-500/30 group-hover:rotate-6 transition-transform">
+                        <i class="fa-solid fa-sun text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="block text-white font-serif font-bold text-lg tracking-wide leading-none">KAIMANA</span>
+                        <span class="block text-[11px] uppercase tracking-[0.2em] text-kaimana-amber font-medium mt-1">City of Twilight</span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#beranda" class="text-sm font-medium text-white/90 hover:text-kaimana-amber transition-colors">Beranda</a>
+                    <a href="#tentang" class="text-sm font-medium text-white/90 hover:text-kaimana-amber transition-colors">Tentang Senja</a>
+                    <a href="#destinasi" class="text-sm font-medium text-white/90 hover:text-kaimana-amber transition-colors">10 Destinasi Utama</a>
+                    <a href="#panduan" class="text-sm font-medium text-white/90 hover:text-kaimana-amber transition-colors">Panduan Wisata</a>
+                    <a href="#kontak" class="px-5 py-2.5 rounded-full bg-sunset-gradient text-white text-sm font-semibold shadow-md hover:shadow-orange-500/40 transition-all">
+                        Rencanakan Kunjungan
+                    </a>
+                </nav>
+
+                <!-- Tombol Hamburger Mobile -->
+                <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl text-white hover:bg-white/10 transition-colors">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-kaimana-ocean border-b border-white/10 px-4 pt-2 pb-6 space-y-2">
+            <a href="#beranda" class="mobile-link block px-4 py-3 rounded-xl text-white hover:bg-white/10 font-medium">Beranda</a>
+            <a href="#tentang" class="mobile-link block px-4 py-3 rounded-xl text-white hover:bg-white/10 font-medium">Tentang Kota Senja</a>
+            <a href="#destinasi" class="mobile-link block px-4 py-3 rounded-xl text-white hover:bg-white/10 font-medium">Daftar Destinasi Wisata</a>
+            <a href="#panduan" class="mobile-link block px-4 py-3 rounded-xl text-white hover:bg-white/10 font-medium">Informasi Praktis</a>
+            <a href="#kontak" class="mobile-link block px-4 py-3 rounded-xl bg-sunset-gradient text-white text-center font-semibold mt-2">Hubungi Dinas Pariwisata</a>
+        </div>
+    </header>
+
+    <!-- ==================== 1. HERO SECTION ==================== -->
+    <section id="beranda" class="relative min-h-screen flex items-center pt-20 overflow-hidden bg-kaimana-deep">
+        <!-- Latar Belakang Visual Senja & Teluk -->
+        <div class="absolute inset-0 z-0">
+            <img 
+                src="Gemini_Generated_Image.jpeg" 
+                onerror="this.src='https://placehold.co/1920x1080/0A2342/F6AE2D?text=Senja+di+Teluk+Kaimana'"
+                alt="Panorama Senja di Pesisir Kabupaten Kaimana" 
+                class="w-full h-full object-cover object-center opacity-55 scale-105"
+            >
+            <div class="absolute inset-0 bg-twilight-hero"></div>
+            <div class="absolute inset-0 hero-pattern"></div>
+        </div>
+
+        <!-- Konten Utama Hero -->
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
+            <div class="max-w-3xl">
+                <!-- Badge Lokasi -->
+                <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-kaimana-amber/40 text-kaimana-amber text-xs sm:text-sm font-medium mb-6">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Papua Barat, Indonesia &bull; Permata Tersembunyi di Kepala Burung</span>
+                </div>
+
+                <!-- Judul Utama -->
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
+                    Pesona Kabupaten Kaimana <br>
+                    <span class="text-sunset-gradient italic">Kota Senja</span>
+                </h1>
+
+                <!-- Subjudul -->
+                <p class="text-base sm:text-lg lg:text-xl text-slate-200 leading-relaxed mb-10 font-light">
+                    Saksikan keajaiban cakrawala jingga keemasan yang legendaris, jelajahi surga bawah laut Teluk Triton, gugusan karst purba, jejak lukisan tebing prasejarah, hingga kekayaan budaya masyarakat suku mairasi pesisir kaimana - Papua Barat.
+                </p>
+
+                <!-- Tombol Aksi (CTA) -->
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#destinasi" class="inline-flex items-center justify-center px-8 py-4 rounded-2xl bg-sunset-gradient text-white font-semibold text-base shadow-xl shadow-orange-600/30 hover:opacity-95 transition-all">
+                        <span>Jelajahi 10 Destinasi</span>
+                        <i class="fa-solid fa-arrow-down ml-3"></i>
+                    </a>
+                    <a href="#panduan" class="inline-flex items-center justify-center px-8 py-4 rounded-2xl bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/25 text-white font-semibold text-base transition-all">
+                        <i class="fa-solid fa-plane-arrival mr-3 text-kaimana-amber"></i>
+                        <span>Akses & Panduan Wisata</span>
+                    </a>
+                </div>
+
+                <!-- Statistik Singkat Pesona Kaimana -->
+                <div class="grid grid-cols-3 gap-4 sm:gap-8 mt-14 pt-8 border-t border-white/15 max-w-xl">
+                    <div>
+                        <p class="text-2xl sm:text-3xl font-bold text-kaimana-amber">10+</p>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">Destinasi Ikonik</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl sm:text-3xl font-bold text-kaimana-amber">950+</p>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">Spesies Ikan Karang</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl sm:text-3xl font-bold text-kaimana-amber">1828</p>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">Jejak Sejarah Papua</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lengkungan Dekoratif Bawah Hero -->
+        <div class="absolute bottom-0 left-0 right-0 overflow-hidden leading-none z-10">
+            <svg class="relative block w-full h-12 sm:h-16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118.08,130.83,119.93,192.39,101.29Z" fill="#FDFBF7"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- ==================== SEKILAS TENTANG KOTA SENJA ==================== -->
+    <section id="tentang" class="py-16 sm:py-24 bg-kaimana-sand">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Kolom Visual -->
+                <div class="lg:col-span-5 relative">
+                    <div class="rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
+                        <img 
+                            src="https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&w=900&q=80" 
+                            onerror="this.src='https://placehold.co/800x900/0A2342/F6AE2D?text=Gugusan+Karst+Teluk+Triton'"
+                            alt="Gugusan Pulau Karst dan Perairan Jernih Kaimana" 
+                            class="w-full h-[380px] sm:h-[440px] object-cover"
+                        >
+                    </div>
+                    <!-- Kartu Kutipan Mengambang -->
+                    <div class="mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:-right-6 bg-kaimana-ocean text-white p-6 rounded-2xl shadow-xl max-w-xs border border-kaimana-amber/30">
+                        <div class="flex items-center space-x-2 text-kaimana-amber mb-2">
+                            <i class="fa-solid fa-music"></i>
+                            <span class="text-xs font-semibold uppercase tracking-wider">Senja di Kaimana (1960)</span>
+                        </div>
+                        <p class="text-sm italic text-slate-200 leading-relaxed">
+                            "Kaimana kota kenangan, tempat matahari terbenam memeluk lautan dengan warna emas terindah di ufuk timur."
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Kolom Narasi -->
+                <div class="lg:col-span-7 lg:pl-6">
+                    <span class="text-kaimana-sunset font-semibold text-sm uppercase tracking-widest">Mengenal Kaimana</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-kaimana-ocean mt-2 mb-6">
+                        Harmoni Senja Keemasan, Segitiga Terumbu Karang, dan Warisan Peradaban
+                    </h2>
+                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed mb-6">
+                        Dijuluki sebagai <strong>"Kota Senja"</strong> berkat lagu legendaris ciptaan Alfian pada tahun 1960-an, Kabupaten Kaimana terletak di pesisir selatan Provinsi Papua Barat. Wilayah ini diberkahi panorama matahari terbenam yang memantulkan gradasi merah jingga hingga ungu keemasan di atas permukaan laut yang tenang.
+                    </p>
+                    <p class="text-slate-600 text-base leading-relaxed mb-8">
+                        Tidak hanya menawarkan senja, Kaimana merupakan bagian vital dari <em>Bird's Head Seascape</em> (Bentang Laut Kepala Burung) yang memiliki keanekaragaman hayati laut tertinggi di dunia, pulau-pulau karst menawan, air terjun yang langsung bermuara ke samudra, hingga lukisan dinding prasejarah berusia ribuan tahun.
+                    </p>
+
+                    <!-- 3 Pilar Keunggulan Wisata -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
+                            <div class="w-10 h-10 rounded-xl bg-blue-50 text-kaimana-ocean flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-water text-lg"></i>
+                            </div>
+                            <h3 class="font-bold text-kaimana-ocean text-sm">Bahari & Karst</h3>
+                            <p class="text-xs text-slate-500 mt-1">Taman koral lunak & habitat hiu paus ramah di Teluk Triton.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
+                            <div class="w-10 h-10 rounded-xl bg-orange-50 text-kaimana-sunset flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-landmark text-lg"></i>
+                            </div>
+                            <h3 class="font-bold text-kaimana-ocean text-sm">Sejarah & Prasejarah</h3>
+                            <p class="text-xs text-slate-500 mt-1">Lukisan tebing purba di Mai-Mai hingga Benteng Fort Du Bus 1828.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm">
+                            <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-tree text-lg"></i>
+                            </div>
+                            <h3 class="font-bold text-kaimana-ocean text-sm">Fenomena Alam Unik</h3>
+                            <p class="text-xs text-slate-500 mt-1">Danau musiman Kamaka & air terjun Kiti-Kiti di bibir laut.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 2 & 3. KATALOG DESTINASI WISATA KAIMANA ==================== -->
+    <section id="destinasi" class="py-20 bg-white border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header Section -->
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-orange-50 text-kaimana-sunset font-semibold text-xs uppercase tracking-widest mb-3">
+                    Eksplorasi Lengkap
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-kaimana-ocean mb-4">
+                    Destinasi Wisata Kabupaten Kaimana
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg">
+                    Temukan seluruh permata wisata alam bahari, situs sejarah, keajaiban geologi, hingga kearifan lokal yang tersebar di seluruh penjuru Kabupaten Kaimana.
+                </p>
+            </div>
+
+            <!-- 2. Filter Kategori Destinasi (Interaktif & Responsif) -->
+            <div role="tablist" aria-label="Filter Kategori Wisata Kaimana" class="flex flex-wrap items-center justify-center gap-3 mb-12">
+                <button type="button" data-filter="all" class="filter-btn active px-6 py-3 rounded-full text-sm font-semibold border border-slate-200 bg-white text-slate-700 hover:border-kaimana-sunset">
+                    <i class="fa-solid fa-compass mr-2"></i>Semua Destinasi (10)
+                </button>
+                <button type="button" data-filter="bahari" class="filter-btn px-6 py-3 rounded-full text-sm font-semibold border border-slate-200 bg-white text-slate-700 hover:border-kaimana-sunset">
+                    <i class="fa-solid fa-umbrella-beach mr-2"></i>Wisata Bahari & Pulau (4)
+                </button>
+                <button type="button" data-filter="sejarah" class="filter-btn px-6 py-3 rounded-full text-sm font-semibold border border-slate-200 bg-white text-slate-700 hover:border-kaimana-sunset">
+                    <i class="fa-solid fa-monument mr-2"></i>Wisata Sejarah & Budaya (3)
+                </button>
+                <button type="button" data-filter="alam" class="filter-btn px-6 py-3 rounded-full text-sm font-semibold border border-slate-200 bg-white text-slate-700 hover:border-kaimana-sunset">
+                    <i class="fa-solid fa-mountain-sun mr-2"></i>Wisata Alam & Danau (3)
+                </button>
+            </div>
+
+            <!-- 3. Grid Kartu 10 Destinasi Wisata Kaimana -->
+            <div id="destinations-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- 1. Teluk Triton -->
+                <article class="destination-card bg-kaimana-sand rounded-3xl overflow-hidden border border-slate-200/80 flex flex-col" data-category="bahari">
+                    <div class="relative h-60 overflow-hidden">
+                        <img 
+                            src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80" 
+                            onerror="this.src='https://placehold.co/800x500/0A2342/F6AE2D?text=Teluk+Triton+Kaimana'"
+                            alt="Keindahan Bawah Laut dan Gugusan Karst Teluk Triton" 
+                            class="w-full h-full object-cover"
+                        >
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3.5 py-1.5 rounded-full bg-kaimana-ocean/90 backdrop-blur-sm text-white text-xs font-semibold">
+                                Wisata Bahari & Pulau
+                            </span>
+                        </div>
+                        <div class="absolute bottom-3 left-4 right-4 flex items-center text-white text-xs bg-black/45 backdrop-blur-sm px-3 py-1.5 rounded-xl">
+                            <i class="fa-solid fa-location-dot text-kaimana-amber mr-2"></i>
+                            <span>Distrik Kaimana & Teluk Etna</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="font-serif text-xl font-bold text-kaimana-ocean mb-2">Teluk Triton</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4 flex-1">
+                            Surga bawah laut kelas dunia yang dijuluki "Kerajaan Koral Lunak". Dikelilingi gugusan pulau karst menjulang dan menjadi lokasi berinteraksi langsung dengan hiu paus (whale shark) di sekitar bagan nelayan.
+                        </p>
+                        <div class="pt-4 border-t border-slate-200/70">
+                            <p class="text-xs font-semibold text-kaimana-sunset uppercase tracking-wider mb-2">Aktivitas Utama:</p>
+                            <div class="flex flex-wrap gap-1.5 mb-4">
+                                <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs text-slate-700">Diving & Snorkeling</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs text-slate-700">Berenang dengan Hiu Paus</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs text-slate-700">Island Hopping</span>
+                            </div>
+                            <button type="button" onclick="openModal('triton')" class="w-full py-2.5 px-4 rounded-xl bg-kaimana-ocean hover:bg-kaimana-sunset text-white text-sm font-medium transition-colors flex items-center justify-center">
+                                <span>Lihat Detail & Akses</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square ml-2 text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 2. Situs Lukisan Tebing Prasejarah Mai-Mai / Bitsyari -->
+                <article class="destination-card bg-kaimana-sand rounded-3xl overflow-hidden border border-slate-200/80 flex flex-col" data-category="sejarah">
+                    <div class="relative h-60 overflow-hidden">
+                        <img 
+                            src="https://images.unsplash.com/photo-1519999482648-25049ddd37b1?auto=format&fit=crop&w=800&q=80" 
+                            onerror="this.src='https://placehold.co/800x500/7C2D12/F6AE2D?text=Lukisan+Tebing+Mai-Mai'"
+                            alt="Situs Lukisan Tebing Prasejarah Mai-Mai Kaimana" 
+                            class="w-full h-full object-cover"
+                        >
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3.5 py-1.5 rounded-full bg-kaimana-sunset/95 backdrop-blur-sm text-white text-xs font-semibold">
+                                Wisata Sejarah & Budaya
+                            </span>
+                        </div>
+                        <div class="absolute bottom-3 left-4 right-4 flex items-center text-white text-xs bg-black/45 backdrop-blur-sm px-3 py-1.5 rounded-xl">
+                            <i class="fa-solid fa-location-dot text-kaimana-amber mr-2"></i>
+                            <span>Kampung Mai-Mai & Teluk Bitsyari</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="font-serif text-xl font-bold text-kaimana-ocean mb-2">Situs Lukisan Tebing Prasejarah Mai-Mai / Bitsyari</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4 flex-1">
+                            Galeri seni purba raksasa di dinding tebing batu karst setinggi puluhan meter di tepi laut. Menampilkan motif cap tangan, manusia, fauna laut, dan simbol matahari berwarna merah terakota berusia ribuan tahun.
+                        </p>
+                        <div class="pt-4 border-t border-slate-200/70">
+                            <p class="text-xs font-semibold text-kaimana-sunset uppercase tracking-wider mb-2">Aktivitas Utama:</p>
+                            <div class="flex flex-wrap gap-1.5 mb-4">
+                                <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs text-slate-700">Wisata Arkeologi</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs text-slate-700">Fotografi Tebing Karst</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs text-slate-700">Susur Perahu</span>
+                            </div>
+                            <button type="button" onclick="openModal('maimai')" class="w-full py-2.5 px-4 rounded-xl bg-kaimana-ocean hover:bg-kaimana-sunset text-white text-sm font-medium transition-colors flex items-center justify-center">
+                                <span>Lihat Detail & Akses</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square ml-2 text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 3. Pantai Bantemin & Taman Kota Senja -->
+                <article class="destination-card bg-kaimana-sand rounded-3xl overflow-hidden border border-slate-200/80 flex flex-col" data-category="bahari">
+                    <div class="relative h-60 overflow-hidden">
+                        <img 
+                            src="https://images.unsplash.com/photo-1495616811223-4d98c6e9c869?auto=format&fit=crop&w=800&q=80" 
+                            onerror="this.src='https://placehold.co/800x500/F26419/FFFFFF?text=Taman+Kota+Senja+Bantemin'"
+                            alt="Matahari Terbenam di Pantai Bantemin dan Taman Kota Senja" 
+                            class="w-full h-full object-cover"
+                        >
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3.5 py-1.5 rounded-full bg-kaimana-ocean/90 backdrop-blur-sm text-white text-xs font-semibold">
+                                Wisata Bahari & Pulau
+                            </span>
+                        </div>
+                        <div class="absolute bottom-3 left-4 right-4 flex items-center text-white text-xs bg-black/45 backdrop-blur-sm px-3 py-1.5 rounded-xl">
+                            <i class="fa-solid fa-location-dot text-kaimana-amber mr-2"></i>
+                            <span>Pusat Kota Kaimana (Tepi Pantai)</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="font-serif text-xl font-bold text-kaimana-ocean mb-2">Pantai Bantemin & Taman Kota Senja</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4 flex-1">
+                            Ikon utama Kabupaten Kaimana untuk menyaksikan panorama matahari terbenam yang legendaris. Ruang publik pesisir yang tertata estetik dengan deretan kuliner lokal dan pantulan langit jingga keemasan.
+                        </p>
+                        <div class="pt-4 border-t border-slate-200/70">
+                            <p class="text-xs font-semibold text-kaimana-sunset uppercase tracking-wider mb-2">Aktivitas Utama:</p>
+                            <div class="flex flex-wrap gap-1.5 mb-4">
+                                <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs text-slate-700">Sunset Watching</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs text-slate-700">Wisata Kuliner Pesisir</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs text-slate-700">Santai Keluarga</span>
+                            </div>
+                            <button type="button" onclick="openModal('bantemin')" class="w-full py-2.5 px-4 rounded-xl bg-kaimana-ocean hover:bg-kaimana-sunset text-white text-sm font-medium transition-colors flex items-center justify-center">
+                                <span>Lihat Detail & Akses</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square ml-2 text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 4. Pulau Venu -->
+                <article class="destination-card bg-kaimana-sand rounded-3xl overflow-hidden border border-slate-200/80 flex flex-col" data-category="alam">
+                    <div class="relative h-60 overflow-hidden">
+                        <img 
+                            src="https://images.unsplash.com/photo-1437622368342-7a3d73a34c8f?auto=format&fit=crop&w=800&q=80" 
+                            onerror="this.src='https://placehold.co/800x500/065F46/FFFFFF?text=Suaka+Margasatwa+Pulau+Venu'"
+                            alt="Penyu Laut dan Ekosistem Pulau Venu Kaimana" 
+                            class="w-full h-full object-cover"
+                        >
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3.5 py-1.5 rounded-full bg-emerald-700/90 backdrop-blur-sm text-white text-xs font-semibold">
+                                Wisata Alam & Danau
+                            </span>
+                        </div>
+                        <div class="absolute bottom-3 left-4 right-4 flex items-center text-white text-xs bg-black/45 backdrop-blur-sm px-3 py-1.5 rounded-xl">
+                            <i class="fa-solid fa-location-dot text-kaimana-amber mr-2"></i>
+                            <span>Distrik Buruway (Suaka Margasatwa)</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="font-serif text-xl font-bold text-kaimana-ocean mb-2">Pulau Venu</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4 flex-1">
+                            Kawasan suaka margasatwa pulau kecil berpasir putih halus yang menjadi habitat alami bertelurnya penyu hijau (Chelonia mydas) dan penyu sisik, sekaligus rumah bagi ribuan burung laut.
+                        </p>
+                        <div class="pt-4 border-t border-slate-200/70">
+                            <p class="text-xs font-semibold text-kaimana-sunset uppercase tracking-wider mb-2">Aktivitas Utama:</p>
+                            <div class="flex flex-wrap gap-1.5 mb-4">
+                                <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs text-slate-700">Konservasi Penyu</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs text-slate-700">Bird Watching</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs text-slate-700">Ekowisata Pantai</span>
+                            </div>
+                            <button type="button" onclick="openModal('venu')" class="w-full py-2.5 px-4 rounded-xl bg-kaimana-ocean hover:bg-kaimana-sunset text-white text-sm font-medium transition-colors flex items-center justify-center">
+                                <span>Lihat Detail & Akses</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square ml-2 text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 5. Air Terjun Lubang Buaya / Air Terjun Kiti-Kiti -->
+                <article class="destination-card bg-kaimana-sand rounded-3xl overflow-hidden border border-slate-200/80 flex flex-col" data-category="alam">
+                    <div class="relative h-60 overflow-hidden">
+                        <img 
+                            src="https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=800&q=80" 
+                            onerror="this.src='https://placehold.co/800x500/0E7490/FFFFFF?text=Air+Terjun+Kiti-Kiti'"
+                            alt="Air Terjun Kiti-Kiti yang Jatuh Langsung ke Laut" 
+                            class="w-full h-full object-cover"
+                        >
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3.5 py-1.5 rounded-full bg-emerald-700/90 backdrop-blur-sm text-white text-xs font-semibold">
+                                Wisata Alam & Danau
+                            </span>
+                        </div>
+                        <div class="absolute bottom-3 left-4 right-4 flex items-center text-white text-xs bg-black/45 backdrop-blur-sm px-3 py-1.5 rounded-xl">
+                            <i class="fa-solid fa-location-dot text-kaimana-amber mr-2"></i>
+                            <span>Distrik Teluk Arguni / Perbatasan Fakfak</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="font-serif text-xl font-bold text-kaimana-ocean mb-2">Air Terjun Lubang Buaya / Kiti-Kiti</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4 flex-1">
+                            Fenomena alam langka di mana aliran air terjun yang jernih dan sejuk jatuh langsung dari tebing hutan tropis menuju laut lepas. Saat air laut surut, hamparan pantai pasir putih muncul tepat di bawah air terjun.
+                        </p>
+                        <div class="pt-4 border-t border-slate-200/70">
+                            <p class="text-xs font-semibold text-kaimana-sunset uppercase tracking-wider mb-2">Aktivitas Utama:</p>
+                            <div class="flex flex-wrap gap-1.5 mb-4">
+                                <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs text-slate-700">Berenang Air Tawar & Laut</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs text-slate-700">Snorkeling Karang</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs text-slate-700">Eksplorasi Perahu</span>
+                            </div>
+                            <button type="button" onclick="openModal('kitikiti')" class="w-full py-2.5 px-4 rounded-xl bg-kaimana-ocean hover:bg-kaimana-sunset text-white text-sm font-medium transition-colors flex items-center justify-center">
+                                <span>Lihat Detail & Akses</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square ml-2 text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 6. Danau Kamaka -->
+                <article class="destination-card bg-kaimana-sand rounded-3xl overflow-hidden border border-slate-200/80 flex flex-col" data-category="alam">
+                    <div class="relative h-60 overflow-hidden">
+                        <img 
+                            src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80" 
+                            onerror="this.src='https://placehold.co/800x500/065F46/F6AE2D?text=Danau+Musiman+Kamaka'"
+                            alt="Pemandangan Danau Kamaka Dikelilingi Perbukitan Hijau" 
+                            class="w-full h-full object-cover"
+                        >
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3.5 py-1.5 rounded-full bg-emerald-700/90 backdrop-blur-sm text-white text-xs font-semibold">
+                                Wisata Alam & Danau
+                            </span>
+                        </div>
+                        <div class="absolute bottom-3 left-4 right-4 flex items-center text-white text-xs bg-black/45 backdrop-blur-sm px-3 py-1.5 rounded-xl">
+                            <i class="fa-solid fa-location-dot text-kaimana-amber mr-2"></i>
+                            <span>Lembah Karst Kamaka, Kaimana</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="font-serif text-xl font-bold text-kaimana-ocean mb-2">Danau Kamaka</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4 flex-1">
+                            Danau karst musiman yang menyimpan keajaiban geologi unik. Dalam siklus alami setiap beberapa tahun, air danau dapat surut melalui rongga bawah tanah sehingga berubah menjadi hamparan padang rumput hijau luas sebelum terisi kembali.
+                        </p>
+                        <div class="pt-4 border-t border-slate-200/70">
+                            <p class="text-xs font-semibold text-kaimana-sunset uppercase tracking-wider mb-2">Aktivitas Utama:</p>
+                            <div class="flex flex-wrap gap-1.5 mb-4">
+                                <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs text-slate-700">Trekking Lembah</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs text-slate-700">Geowisata Karst</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs text-slate-700">Fotografi Lanskap</span>
+                            </div>
+                            <button type="button" onclick="openModal('kamaka')" class="w-full py-2.5 px-4 rounded-xl bg-kaimana-ocean hover:bg-kaimana-sunset text-white text-sm font-medium transition-colors flex items-center justify-center">
+                                <span>Lihat Detail & Akses</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square ml-2 text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 7. Kampung Wisata Marsi -->
+                <article class="destination-card bg-kaimana-sand rounded-3xl overflow-hidden border border-slate-200/80 flex flex-col" data-category="sejarah">
+                    <div class="relative h-60 overflow-hidden">
+                        <img 
+                            src="https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=800&q=80" 
+                            onerror="this.src='https://placehold.co/800x500/9A3412/FFFFFF?text=Kampung+Wisata+Marsi'"
+                            alt="Pesisir dan Kearifan Lokal Kampung Wisata Marsi" 
+                            class="w-full h-full object-cover"
+                        >
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3.5 py-1.5 rounded-full bg-kaimana-sunset/95 backdrop-blur-sm text-white text-xs font-semibold">
+                                Wisata Sejarah & Budaya
+                            </span>
+                        </div>
+                        <div class="absolute bottom-3 left-4 right-4 flex items-center text-white text-xs bg-black/45 backdrop-blur-sm px-3 py-1.5 rounded-xl">
+                            <i class="fa-solid fa-location-dot text-kaimana-amber mr-2"></i>
+                            <span>Kampung Marsi, Pesisir Kaimana</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="font-serif text-xl font-bold text-kaimana-ocean mb-2">Kampung Wisata Marsi</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4 flex-1">
+                            Desa wisata berbasis masyarakat adat yang memadukan keramahan warga lokal, keindahan pantai pesisir yang asri, kerajinan tradisional anyaman, serta kuliner sagu dan hasil laut khas Kaimana.
+                        </p>
+                        <div class="pt-4 border-t border-slate-200/70">
+                            <p class="text-xs font-semibold text-kaimana-sunset uppercase tracking-wider mb-2">Aktivitas Utama:</p>
+                            <div class="flex flex-wrap gap-1.5 mb-4">
+                                <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs text-slate-700">Interaksi Budaya Lokal</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs text-slate-700">Kuliner Tradisional</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs text-slate-700">Wisata Pesisir</span>
+                            </div>
+                            <button type="button" onclick="openModal('marsi')" class="w-full py-2.5 px-4 rounded-xl bg-kaimana-ocean hover:bg-kaimana-sunset text-white text-sm font-medium transition-colors flex items-center justify-center">
+                                <span>Lihat Detail & Akses</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square ml-2 text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 8. Benteng Fort Du Bus -->
+                <article class="destination-card bg-kaimana-sand rounded-3xl overflow-hidden border border-slate-200/80 flex flex-col" data-category="sejarah">
+                    <div class="relative h-60 overflow-hidden">
+                        <img 
+                            src="https://images.unsplash.com/photo-1599940824399-b87987ceb72a?auto=format&fit=crop&w=800&q=80" 
+                            onerror="this.src='https://placehold.co/800x500/78350F/F6AE2D?text=Benteng+Fort+Du+Bus+1828'"
+                            alt="Situs Bersejarah Benteng Fort Du Bus di Teluk Triton" 
+                            class="w-full h-full object-cover"
+                        >
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3.5 py-1.5 rounded-full bg-kaimana-sunset/95 backdrop-blur-sm text-white text-xs font-semibold">
+                                Wisata Sejarah & Budaya
+                            </span>
+                        </div>
+                        <div class="absolute bottom-3 left-4 right-4 flex items-center text-white text-xs bg-black/45 backdrop-blur-sm px-3 py-1.5 rounded-xl">
+                            <i class="fa-solid fa-location-dot text-kaimana-amber mr-2"></i>
+                            <span>Kampung Lobo, Teluk Triton</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="font-serif text-xl font-bold text-kaimana-ocean mb-2">Benteng Fort Du Bus</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4 flex-1">
+                            Situs bersejarah peninggalan kolonial Belanda yang diresmikan pada 24 Agustus 1828 di Teluk Triton. Monumen ini menjadi tonggak awal sejarah berdirinya pemerintahan modern pertama di Tanah Papua.
+                        </p>
+                        <div class="pt-4 border-t border-slate-200/70">
+                            <p class="text-xs font-semibold text-kaimana-sunset uppercase tracking-wider mb-2">Aktivitas Utama:</p>
+                            <div class="flex flex-wrap gap-1.5 mb-4">
+                                <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs text-slate-700">Napak Tilas Sejarah</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs text-slate-700">Edukasi Sejarah Papua</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs text-slate-700">Kunjungan Kampung Lobo</span>
+                            </div>
+                            <button type="button" onclick="openModal('fortdubus')" class="w-full py-2.5 px-4 rounded-xl bg-kaimana-ocean hover:bg-kaimana-sunset text-white text-sm font-medium transition-colors flex items-center justify-center">
+                                <span>Lihat Detail & Akses</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square ml-2 text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 9. Pulau Adi & Kepulauan Karas -->
+                <article class="destination-card bg-kaimana-sand rounded-3xl overflow-hidden border border-slate-200/80 flex flex-col" data-category="bahari">
+                    <div class="relative h-60 overflow-hidden">
+                        <img 
+                            src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=800&q=80" 
+                            onerror="this.src='https://placehold.co/800x500/0A2342/FFFFFF?text=Pulau+Adi+%26+Kepulauan+Karas'"
+                            alt="Pantai Pasir Putih Tenang di Pulau Adi" 
+                            class="w-full h-full object-cover"
+                        >
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3.5 py-1.5 rounded-full bg-kaimana-ocean/90 backdrop-blur-sm text-white text-xs font-semibold">
+                                Wisata Bahari & Pulau
+                            </span>
+                        </div>
+                        <div class="absolute bottom-3 left-4 right-4 flex items-center text-white text-xs bg-black/45 backdrop-blur-sm px-3 py-1.5 rounded-xl">
+                            <i class="fa-solid fa-location-dot text-kaimana-amber mr-2"></i>
+                            <span>Distrik Buruway (Selatan Kaimana)</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="font-serif text-xl font-bold text-kaimana-ocean mb-2">Pulau Adi & Kepulauan Karas</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4 flex-1">
+                            Gugusan pulau eksotis dengan garis pantai pasir putih panjang yang tenang dan perairan biru toska. Dikenal kaya akan potensi perikanan laut dalam, ekosistem terumbu karang alami, serta suasana pulau tropis yang damai.
+                        </p>
+                        <div class="pt-4 border-t border-slate-200/70">
+                            <p class="text-xs font-semibold text-kaimana-sunset uppercase tracking-wider mb-2">Aktivitas Utama:</p>
+                            <div class="flex flex-wrap gap-1.5 mb-4">
+                                <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs text-slate-700">Sport Fishing</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs text-slate-700">Relaksasi Pantai</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs text-slate-700">Snorkeling</span>
+                            </div>
+                            <button type="button" onclick="openModal('pulauadi')" class="w-full py-2.5 px-4 rounded-xl bg-kaimana-ocean hover:bg-kaimana-sunset text-white text-sm font-medium transition-colors flex items-center justify-center">
+                                <span>Lihat Detail & Akses</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square ml-2 text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 10. Kolam Sisir -->
+                <article class="destination-card bg-kaimana-sand rounded-3xl overflow-hidden border border-slate-200/80 flex flex-col" data-category="bahari">
+                    <div class="relative h-60 overflow-hidden">
+                        <img 
+                            src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=800&q=80" 
+                            onerror="this.src='https://placehold.co/800x500/0284C7/FFFFFF?text=Pemandian+Alam+Kolam+Sisir'"
+                            alt="Pemandian Alam Air Tawar Jernih Kolam Sisir Kaimana" 
+                            class="w-full h-full object-cover"
+                        >
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3.5 py-1.5 rounded-full bg-kaimana-ocean/90 backdrop-blur-sm text-white text-xs font-semibold">
+                                Wisata Bahari & Air
+                            </span>
+                        </div>
+                        <div class="absolute bottom-3 left-4 right-4 flex items-center text-white text-xs bg-black/45 backdrop-blur-sm px-3 py-1.5 rounded-xl">
+                            <i class="fa-solid fa-location-dot text-kaimana-amber mr-2"></i>
+                            <span>Kampung Sisir, Distrik Kaimana</span>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="font-serif text-xl font-bold text-kaimana-ocean mb-2">Kolam Sisir</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4 flex-1">
+                            Oase pemandian alam mata air tawar yang sangat jernih dan menyegarkan di tengah rimbunnya pepohonan hijau. Mudah dijangkau dari pusat kota dan menjadi tempat favorit warga serta wisatawan melepas penat.
+                        </p>
+                        <div class="pt-4 border-t border-slate-200/70">
+                            <p class="text-xs font-semibold text-kaimana-sunset uppercase tracking-wider mb-2">Aktivitas Utama:</p>
+                            <div class="flex flex-wrap gap-1.5 mb-4">
+                                <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs text-slate-700">Berenang Air Tawar</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs text-slate-700">Piknik Alam</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs text-slate-700">Relaksasi</span>
+                            </div>
+                            <button type="button" onclick="openModal('kolamsisir')" class="w-full py-2.5 px-4 rounded-xl bg-kaimana-ocean hover:bg-kaimana-sunset text-white text-sm font-medium transition-colors flex items-center justify-center">
+                                <span>Lihat Detail & Akses</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square ml-2 text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. INFORMASI PRAKTIS & PANDUAN EKOWISATA ==================== -->
+    <section id="panduan" class="py-20 bg-kaimana-ocean text-white relative overflow-hidden">
+        <!-- Dekorasi Cahaya Senja -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-kaimana-sunset/20 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-kaimana-amber/15 blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-kaimana-amber font-semibold text-xs uppercase tracking-widest">Persiapan Perjalanan</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2 mb-4">
+                    Informasi Praktis Wisatawan
+                </h2>
+                <p class="text-slate-300 text-base">
+                    Panduan lengkap akses transportasi, musim terbaik untuk menikmati senja, serta etika ekowisata demi menjaga kelestarian alam Kaimana.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Kartu 1: Aksesibilitas -->
+                <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-8 hover:border-kaimana-amber/50 transition-colors">
+                    <div class="w-14 h-14 rounded-2xl bg-sunset-gradient flex items-center justify-center text-white text-2xl mb-6 shadow-lg">
+                        <i class="fa-solid fa-plane-departure"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold mb-3 text-white">Aksesibilitas Menuju Kaimana</h3>
+                    <ul class="space-y-3 text-sm text-slate-200 leading-relaxed">
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check text-kaimana-amber mt-1 mr-2.5"></i>
+                            <span><strong>Jalur Udara:</strong> Penerbangan langsung menuju <strong>Bandara Utarom Kaimana (KNG)</strong> tersedia dari Sorong (SOQ), Manokwari (MKW), dan Nabire (NBX).</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check text-kaimana-amber mt-1 mr-2.5"></i>
+                            <span><strong>Jalur Laut:</strong> Dilayani oleh kapal penumpang PELNI (KM Tatamailau, KM Sirimau, KM Labobar) yang bersandar di Pelabuhan Laut Kaimana.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-check text-kaimana-amber mt-1 mr-2.5"></i>
+                            <span><strong>Transportasi Lokal:</strong> Penyewaan <em>speedboat</em> atau perahu motor ketinting di pelabuhan untuk menjelajahi Teluk Triton & pulau-pulau sekitar.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Kartu 2: Waktu Terbaik Berkunjung -->
+                <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-8 hover:border-kaimana-amber/50 transition-colors">
+                    <div class="w-14 h-14 rounded-2xl bg-sunset-gradient flex items-center justify-center text-white text-2xl mb-6 shadow-lg">
+                        <i class="fa-solid fa-calendar-days"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold mb-3 text-white">Waktu Terbaik Berkunjung</h3>
+                    <ul class="space-y-3 text-sm text-slate-200 leading-relaxed">
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-sun text-kaimana-amber mt-1 mr-2.5"></i>
+                            <span><strong>Oktober – April (Musim Teduh):</strong> Kondisi laut paling tenang dengan jarak pandang bawah air (visibility) optimal untuk menyelam di Teluk Triton.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-clock text-kaimana-amber mt-1 mr-2.5"></i>
+                            <span><strong>Pukul 17.30 – 18.30 WIT:</strong> Waktu emas menyaksikan fenomena matahari terbenam di Taman Kota Senja & Pantai Bantemin.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-water text-kaimana-amber mt-1 mr-2.5"></i>
+                            <span><strong>Kemunculan Hiu Paus:</strong> Dapat dijumpai hampir sepanjang tahun di sekitar bagan terapung perairan Teluk Triton pada pagi hari.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Kartu 3: Tips Ekowisata Berkelanjutan -->
+                <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-8 hover:border-kaimana-amber/50 transition-colors">
+                    <div class="w-14 h-14 rounded-2xl bg-sunset-gradient flex items-center justify-center text-white text-2xl mb-6 shadow-lg">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold mb-3 text-white">Tips Wisata Berkelanjutan</h3>
+                    <ul class="space-y-3 text-sm text-slate-200 leading-relaxed">
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-shield-heart text-kaimana-amber mt-1 mr-2.5"></i>
+                            <span><strong>Jaga Terumbu Karang & Hiu Paus:</strong> Gunakan tabir surya ramah terumbu karang (<em>reef-safe</em>), jangan menyentuh koral maupun hiu paus.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-ban text-kaimana-amber mt-1 mr-2.5"></i>
+                            <span><strong>Hormati Situs Prasejarah:</strong> Dilarang menyentuh, mencoret, atau mengambil bagian dari tebing lukisan prasejarah Mai-Mai & Benteng Fort Du Bus.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-handshake text-kaimana-amber mt-1 mr-2.5"></i>
+                            <span><strong>Dukung Masyarakat Adat:</strong> Gunakan jasa pemandu lokal berlisensi, beli kerajinan tangan warga, dan bawa kembali sampah plastik Anda.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. FOOTER LENGKAP ==================== -->
+    <footer id="kontak" class="bg-kaimana-deep text-slate-300 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+                <!-- Kolom 1: Identitas -->
+                <div class="lg:col-span-1">
+                    <div class="flex items-center space-x-3 mb-5">
+                        <div class="w-10 h-10 rounded-xl bg-sunset-gradient flex items-center justify-center text-white">
+                            <i class="fa-solid fa-sun"></i>
+                        </div>
+                        <div>
+                            <span class="block text-white font-serif font-bold text-lg leading-none">KAIMANA</span>
+                            <span class="block text-[11px] uppercase tracking-[0.2em] text-kaimana-amber mt-1">City of Twilight</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed mb-6">
+                        Portal Resmi Informasi Pariwisata Kabupaten Kaimana, Provinsi Papua Barat. Jelajahi keindahan alam bahari, karst purba, budaya, dan senja terindah di ufuk timur Indonesia.
+                    </p>
+                    <div class="flex space-x-3">
+                        <a href="#kontak" aria-label="Instagram Pariwisata Kaimana" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-kaimana-sunset text-white flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="#kontak" aria-label="Facebook Pariwisata Kaimana" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-kaimana-sunset text-white flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="#kontak" aria-label="YouTube Pariwisata Kaimana" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-kaimana-sunset text-white flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kolom 2: Navigasi Cepat -->
+                <div>
+                    <h4 class="text-white font-semibold text-base mb-5">Navigasi Cepat</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#beranda" class="hover:text-kaimana-amber transition-colors">Beranda</a></li>
+                        <li><a href="#tentang" class="hover:text-kaimana-amber transition-colors">Sejarah Julukan Kota Senja</a></li>
+                        <li><a href="#destinasi" class="hover:text-kaimana-amber transition-colors">10 Destinasi Wisata Utama</a></li>
+                        <li><a href="#panduan" class="hover:text-kaimana-amber transition-colors">Akses Bandara Utarom</a></li>
+                        <li><a href="#panduan" class="hover:text-kaimana-amber transition-colors">Pedoman Ekowisata</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 3: Destinasi Populer -->
+                <div>
+                    <h4 class="text-white font-semibold text-base mb-5">Destinasi Unggulan</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><button type="button" onclick="openModal('triton')" class="hover:text-kaimana-amber transition-colors text-left">Teluk Triton & Hiu Paus</button></li>
+                        <li><button type="button" onclick="openModal('maimai')" class="hover:text-kaimana-amber transition-colors text-left">Lukisan Tebing Mai-Mai</button></li>
+                        <li><button type="button" onclick="openModal('bantemin')" class="hover:text-kaimana-amber transition-colors text-left">Taman Kota Senja Bantemin</button></li>
+                        <li><button type="button" onclick="openModal('kitikiti')" class="hover:text-kaimana-amber transition-colors text-left">Air Terjun Kiti-Kiti</button></li>
+                        <li><button type="button" onclick="openModal('kamaka')" class="hover:text-kaimana-amber transition-colors text-left">Danau Musiman Kamaka</button></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom 4: Kontak Dinas Pariwisata -->
+                <div>
+                    <h4 class="text-white font-semibold text-base mb-5">Dinas Kebudayaan & Pariwisata</h4>
+                    <ul class="space-y-4 text-sm text-slate-400">
+                        <li class="flex items-start">
+                            <i class="fa-solid fa-location-dot text-kaimana-amber mt-1 mr-3"></i>
+                            <span>Jl. Utarom Bantemin, Distrik Kaimana, Kabupaten Kaimana, Papua Barat 98654</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa-solid fa-phone text-kaimana-amber mr-3"></i>
+                            <span>(0957) 21104 / Pusat Informasi Wisata</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa-solid fa-envelope text-kaimana-amber mr-3"></i>
+                            <span>pariwisata@kaimanakab.go.id</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa-solid fa-clock text-kaimana-amber mr-3"></i>
+                            <span>Senin – Jumat: 08.00 – 16.00 WIT</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Copyright Bawah -->
+            <div class="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4">
+                <p>&copy; 2026 Dinas Kebudayaan dan Pariwisata Kabupaten Kaimana. Hak Cipta Dilindungi.</p>
+                <p class="text-kaimana-amber/90 font-medium">Pesona Papua Barat &bull; Negeri Senja yang Memikat</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL DETAIL DESTINASI ==================== -->
+    <div id="destination-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-kaimana-deep/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl modal-animate border border-slate-200">
+            <!-- Header Gambar Modal -->
+            <div class="relative h-64 sm:h-72">
+                <img id="modal-image" src="" alt="" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-kaimana-deep/90 via-kaimana-deep/30 to-transparent"></div>
+                <button type="button" onclick="closeModal()" aria-label="Tutup Detail" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/50 hover:bg-kaimana-sunset text-white flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+                <div class="absolute bottom-5 left-6 right-6">
+                    <span id="modal-category" class="inline-block px-3 py-1 rounded-full bg-kaimana-sunset text-white text-xs font-semibold mb-2"></span>
+                    <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-bold text-white"></h3>
+                </div>
+            </div>
+
+            <!-- Isi Detail Modal -->
+            <div class="p-6 sm:p-8 max-h-[60vh] overflow-y-auto">
+                <div class="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-slate-600 mb-5 pb-4 border-b border-slate-100">
+                    <span class="flex items-center"><i class="fa-solid fa-location-dot text-kaimana-sunset mr-2"></i><strong id="modal-location"></strong></span>
+                    <span class="flex items-center"><i class="fa-solid fa-route text-kaimana-ocean mr-2"></i><span id="modal-access"></span></span>
+                </div>
+
+                <p id="modal-description" class="text-slate-700 text-sm sm:text-base leading-relaxed mb-6"></p>
+
+                <div class="bg-kaimana-sand rounded-2xl p-4 border border-slate-200/80 mb-6">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-kaimana-ocean mb-2">Rekomendasi Aktivitas & Daya Tarik:</h4>
+                    <p id="modal-highlights" class="text-sm text-slate-600 leading-relaxed"></p>
+                </div>
+
+                <div class="flex justify-end">
+                    <button type="button" onclick="closeModal()" class="px-6 py-3 rounded-xl bg-kaimana-ocean hover:bg-kaimana-sunset text-white text-sm font-semibold transition-colors">
+                        Tutup Informasi
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SCRIPT INTERAKTIF (FILTER & MODAL) ==================== -->
+    <script>
+        // Data Lengkap 10 Destinasi Wisata Kabupaten Kaimana untuk Modal Detail
+        const destinationsData = {
+            triton: {
+                title: "Teluk Triton",
+                category: "Wisata Bahari & Pulau",
+                location: "Distrik Kaimana & Teluk Etna",
+                access: "± 1 - 1,5 jam menggunakan speedboat dari Pelabuhan Kaimana",
+                image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1000&q=80",
+                description: "Teluk Triton merupakan permata utama pariwisata bahari Kabupaten Kaimana yang berada di jantung Bentang Laut Kepala Burung Papua. Perairannya memiliki tutupan terumbu karang lunak (soft coral) berwarna-warni yang tumbuh hingga ke perairan dangkal, dihuni lebih dari 950 spesies ikan karang termasuk spesies endemik walking shark (hiu berjalan) serta kawanan hiu paus (whale shark) yang kerap muncul di sekitar bagan nelayan.",
+                highlights: "Menyelam (scuba diving) di titik seperti Little Komodo & Batu Jatuh, snorkeling di perairan jernih, berenang bersama hiu paus di pagi hari, serta menyusuri labirin pulau-pulau karst hijau."
+            },
+            maimai: {
+                title: "Situs Lukisan Tebing Prasejarah Mai-Mai / Bitsyari",
+                category: "Wisata Sejarah & Budaya",
+                location: "Kampung Mai-Mai & Teluk Bitsyari",
+                access: "± 45 - 60 menit dengan perahu motor dari Kota Kaimana",
+                image: "https://images.unsplash.com/photo-1519999482648-25049ddd37b1?auto=format&fit=crop&w=1000&q=80",
+                description: "Situs arkeologi prasejarah yang membentang sepanjang beberapa kilometer di dinding tebing batu kapur (karst) yang menjulang langsung dari permukaan laut. Lukisan cadas (rock art) berwarna merah oker dan kuning ini diperkirakan berusia ribuan tahun dan menggambarkan interaksi manusia purba dengan alam semesta.",
+                highlights: "Mengamati langsung ragam motif prasejarah seperti cap telapak tangan, figur manusia menari, ikan, kadal, hingga simbol matahari dari atas perahu bersama pemandu lokal."
+            },
+            bantemin: {
+                title: "Pantai Bantemin & Taman Kota Senja",
+                category: "Wisata Bahari & Pulau",
+                location: "Pusat Kota Kaimana",
+                access: "± 10 menit berkendara dari Bandara Utarom Kaimana",
+                image: "https://images.unsplash.com/photo-1495616811223-4d98c6e9c869?auto=format&fit=crop&w=1000&q=80",
+                description: "Taman Kota Senja dan Pantai Bantemin adalah ruang terbuka pesisir ikonik tempat lahirnya inspirasi lagu legendaris 'Senja di Kaimana'. Setiap sore menjelang petang, langit barat berubah menjadi kanvas raksasa berwarna oranye keemasan, merah saga, dan ungu lembut yang memantul sempurna di atas Teluk Kaimana.",
+                highlights: "Menikmati golden hour matahari terbenam mulai pukul 17.30 WIT, berfoto di monumen Taman Kota Senja, serta mencicipi hidangan ikan bakar segar dan jajanan khas pesisir."
+            },
+            venu: {
+                title: "Pulau Venu",
+                category: "Wisata Alam & Danau",
+                location: "Distrik Buruway (Kawasan Suaka Margasatwa)",
+                access: "± 2 - 2,5 jam menggunakan speedboat dari Kaimana",
+                image: "https://images.unsplash.com/photo-1437622368342-7a3d73a34c8f?auto=format&fit=crop&w=1000&q=80",
+                description: "Pulau Venu adalah kawasan Suaka Margasatwa berpasir putih bersih seluas sekitar 16 hektare yang dikelilingi terumbu karang alami. Pulau tak berpenghuni ini menjadi lokasi peneluran penting bagi penyu hijau (Chelonia mydas) dan penyu sisik (Eretmochelys imbricata), serta tempat persinggahan ribuan burung laut.",
+                highlights: "Pengamatan penyu naik bertelur pada malam hari bersama petugas konservasi, pengamatan burung laut (birdwatching), dan menikmati ketenangan pulau tropis yang masih alami."
+            },
+            kitikiti: {
+                title: "Air Terjun Lubang Buaya / Air Terjun Kiti-Kiti",
+                category: "Wisata Alam & Danau",
+                location: "Distrik Teluk Arguni / Perbatasan Fakfak",
+                access: "± 2,5 - 3 jam perjalanan laut dengan speedboat dari Kaimana",
+                image: "https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=1000&q=80",
+                description: "Salah satu keajaiban alam paling memukau di pesisir Papua Barat. Aliran air tawar yang sejuk dari pegunungan hutan hujan tropis jatuh bebas menuruni tebing batu langsung ke perairan laut biru kehijauan. Saat pasang surut, terbentuk hamparan pantai pasir putih tepat di bawah guyuran air terjun.",
+                highlights: "Sensasi unik berenang di pertemuan air tawar yang dingin dan air laut yang hangat, snorkeling di sekitar tebing karang, serta fotografi alam eksotis."
+            },
+            kamaka: {
+                title: "Danau Kamaka",
+                category: "Wisata Alam & Danau",
+                location: "Lembah Karst Kamaka, Kabupaten Kaimana",
+                access: "Perjalanan laut dilanjutkan trekking ringan melalui jalur kampung",
+                image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80",
+                description: "Danau Kamaka merupakan fenomena hidrologi karst (polje) yang sangat langka. Berbeda dari danau biasa, air di Danau Kamaka memiliki siklus alami: dalam kurun waktu tertentu airnya dapat menyusut masuk ke sistem gua bawah tanah hingga mengering menjadi padang rumput hijau luas, lalu terisi penuh kembali saat musim hujan tiba.",
+                highlights: "Menyaksikan lanskap lembah hijau yang dikelilingi perbukitan karst, trekking alam, dan mempelajari fenomena geologi unik bersama masyarakat adat setempat."
+            },
+            marsi: {
+                title: "Kampung Wisata Marsi",
+                category: "Wisata Sejarah & Budaya",
+                location: "Kampung Marsi, Pesisir Kaimana",
+                access: "± 20 - 30 menit perjalanan darat atau perahu dari pusat kota",
+                image: "https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=1000&q=80",
+                description: "Kampung Wisata Marsi menghadirkan pengalaman ekowisata berbasis komunitas yang otentik. Pengunjung disambut dengan keramahan budaya masyarakat asli Kaimana, garis pantai yang bersih dan teduh, serta tradisi pengolahan pangan lokal dan kerajinan tangan pesisir.",
+                highlights: "Belajar menganyam noken dan kerajinan daun pandan, mencicipi olahan sagu dan hasil laut tradisional, serta menikmati suasana pantai kampung yang damai."
+            },
+            fortdubus: {
+                title: "Benteng Fort Du Bus",
+                category: "Wisata Sejarah & Budaya",
+                location: "Kampung Lobo, Kawasan Teluk Triton",
+                access: "± 1,5 jam perjalanan laut menggunakan speedboat dari Kaimana",
+                image: "https://images.unsplash.com/photo-1599940824399-b87987ceb72a?auto=format&fit=crop&w=1000&q=80",
+                description: "Didirikan oleh pemerintah Hindia Belanda pada 24 Agustus 1828 dan dinamai menurut Gubernur Jenderal Leonard du Bus de Gisignies. Meskipun kini menyisakan reruntuhan fondasi dan tugu penanda sejarah di Kampung Lobo, situs ini memiliki nilai historis tinggi sebagai pos pemerintahan kolonial pertama di Tanah Papua.",
+                highlights: "Napak tilas sejarah awal pemerintahan di Papua, berdialog dengan tetua adat Kampung Lobo, dan menikmati panorama Teluk Triton dari pesisir Lobo."
+            },
+            pulauadi: {
+                title: "Pulau Adi & Kepulauan Karas",
+                category: "Wisata Bahari & Pulau",
+                location: "Distrik Buruway, Selatan Kaimana",
+                access: "± 2 jam perjalanan laut dengan speedboat dari Kaimana",
+                image: "https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=1000&q=80",
+                description: "Pulau Adi dan gugusan Kepulauan Karas di sekitarnya menawarkan pesona pulau tropis dengan garis pantai pasir putih panjang yang masih sangat alami dan sepi. Wilayah perairannya terkenal sebagai salah satu lumbung perikanan terbaik di Papua Barat.",
+                highlights: "Memancing (sport fishing) di perairan dalam, berjalan menyusuri pantai pasir putih yang tenang, snorkeling, dan berinteraksi dengan masyarakat nelayan pesisir."
+            },
+            kolamsisir: {
+                title: "Kolam Sisir",
+                category: "Wisata Bahari & Air",
+                location: "Kampung Sisir, Distrik Kaimana",
+                access: "± 15 - 20 menit perjalanan darat dari pusat Kota Kaimana",
+                image: "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1000&q=80",
+                description: "Kolam Sisir adalah destinasi pemandian alam air tawar yang bersumber langsung dari mata air pegunungan karst Kaimana. Kejernihan airnya yang berwarna biru kehijauan alami berpadu dengan keteduhan hutan di sekitarnya, menjadikannya tempat rekreasi paling mudah diakses.",
+                highlights: "Berenang dan berendam di air tawar yang segar dan jernih, piknik santai bersama keluarga di gazebos sekitar kolam, dan menikmati suasana alam yang asri."
+            }
+        };
+
+        // 1. Logika Filter Kategori Destinasi
+        document.addEventListener('DOMContentLoaded', () => {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const destinationCards = document.querySelectorAll('.destination-card');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Perbarui status tombol aktif
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+
+                    const selectedCategory = button.getAttribute('data-filter');
+
+                    // Filter kartu destinasi dengan animasi halus
+                    destinationCards.forEach(card => {
+                        const cardCategory = card.getAttribute('data-category');
+                        if (selectedCategory === 'all' || cardCategory === selectedCategory) {
+                            card.style.display = 'flex';
+                            setTimeout(() => {
+                                card.style.opacity = '1';
+                                card.style.transform = 'translateY(0)';
+                            }, 20);
+                        } else {
+                            card.style.opacity = '0';
+                            card.style.transform = 'translateY(10px)';
+                            setTimeout(() => {
+                                card.style.display = 'none';
+                            }, 220);
+                        }
+                    });
+                });
+            });
+
+            // Toggle Menu Mobile
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            mobileBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        });
+
+        // 2. Logika Buka & Tutup Modal Detail Destinasi
+        const modal = document.getElementById('destination-modal');
+
+        function openModal(id) {
+            const data = destinationsData[id];
+            if (!data) return;
+
+            document.getElementById('modal-image').src = data.image;
+            document.getElementById('modal-image').alt = data.title;
+            document.getElementById('modal-category').textContent = data.category;
+            document.getElementById('modal-title').textContent = data.title;
+            document.getElementById('modal-location').textContent = data.location;
+            document.getElementById('modal-access').textContent = data.access;
+            document.getElementById('modal-description').textContent = data.description;
+            document.getElementById('modal-highlights').textContent = data.highlights;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // Tutup modal saat klik area luar atau menekan tombol Escape
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
